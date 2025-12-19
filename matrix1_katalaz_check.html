@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>מטריצת חקר ניסוי</title>
+
+<style>
+body{
+    direction: rtl;
+    font-family: Arial;
+    padding: 20px;
+}
+table{
+    border-collapse: collapse;
+    width: 100%;
+}
+th, td{
+    border: 1px solid black;
+    padding: 12px;
+    text-align: center;
+}
+th{
+    background: #f0f0f0;
+}
+.cell{
+    cursor: pointer;
+}
+.cell.checked{
+    background: #cfe2ff;
+    font-weight: bold;
+    font-size: 18px;
+}
+.correct{
+    background: #c8e6c9 !important;
+}
+.wrong{
+    background: #f8c8c8 !important;
+}
+</style>
+</head>
+
+<body>
+
+<h2>מטריצת התאמת רכיבי ניסוי – קטלאז</h2>
+
+<table id="matrix">
+<tr>
+<th>הרכיב הניסויי</th>
+<th>המשתנה התלוי</th>
+<th>דרך המדידה</th>
+<th>המשתנה הבלתי תלוי</th>
+<th>דרך השינוי</th>
+<th>גורם קבוע</th>
+<th>בקרה</th>
+</tr>
+
+<tr>
+<th>מבחנה ללא מי חמצן</th>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="true"></td>
+</tr>
+
+<tr>
+<th>גובה הקצף לאחר 10 דקות</th>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="true"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+</tr>
+
+<tr>
+<th>נפח הכולל במבחנה</th>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="true"></td>
+<td class="cell" data-correct="false"></td>
+</tr>
+
+<tr>
+<th>נפח מיצוי מתאי פלפל אדום</th>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="true"></td>
+<td class="cell" data-correct="false"></td>
+</tr>
+
+<tr>
+<th>ריכוז מי חמצן</th>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="true"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+</tr>
+
+<tr>
+<th>קצב פעילות האנזים קטלאז</th>
+<td class="cell" data-correct="true"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+<td class="cell" data-correct="false"></td>
+</tr>
+
+</table>
+
+<br>
+<button onclick="checkAnswers()">בדוק תשובות</button>
+<button onclick="clearMatrix()">נקה</button>
+
+<p id="result"></p>
+
+<script>
+document.querySelectorAll('.cell').forEach(cell => {
+    cell.addEventListener('click', () => {
+        cell.classList.toggle('checked');
+        cell.textContent = cell.classList.contains('checked') ? '✔' : '';
+    });
+});
+
+function checkAnswers(){
+    let correct = 0;
+    let total = 0;
+
+    document.querySelectorAll('.cell').forEach(cell => {
+        const should = cell.dataset.correct === "true";
+        const isChecked = cell.classList.contains('checked');
+
+        cell.classList.remove('correct','wrong');
+
+        if (should){
+            total++;
+            if (isChecked){
+                cell.classList.add('correct');
+                correct++;
+            } else {
+                cell.classList.add('wrong');
+            }
+        } else if (isChecked){
+            cell.classList.add('wrong');
+        }
+    });
+
+    document.getElementById("result").innerText =
+        `ציון: ${correct} מתוך ${total}`;
+}
+
+function clearMatrix(){
+    document.querySelectorAll('.cell').forEach(cell => {
+        cell.classList.remove('checked','correct','wrong');
+        cell.textContent = '';
+    });
+    document.getElementById("result").innerText = '';
+}
+</script>
+
+</body>
+</html>
